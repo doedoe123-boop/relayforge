@@ -37,8 +37,6 @@ it('signs and delivers a webhook payload', function (): void {
         ->attempts->toBe(1)
         ->response_status->toBe(200);
 
-    Http::assertSent(fn ($request): bool =>
-        $request->hasHeader('X-RelayForge-Signature')
-        && $request->hasHeader('X-RelayForge-Delivery', $delivery->id)
-    );
+    Http::assertSent(fn ($request): bool => $request->hasHeader('X-RelayForge-Signature')
+        && $request->hasHeader('X-RelayForge-Delivery', $delivery->id));
 });
