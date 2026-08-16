@@ -8,6 +8,7 @@ services:
       - .env
     volumes:
       - ./:/var/www/html
+      - relayforge-vendor:/var/www/html/vendor
     depends_on:
       postgres:
         condition: service_healthy
@@ -22,6 +23,7 @@ services:
       - .env
     volumes:
       - ./:/var/www/html
+      - relayforge-vendor:/var/www/html/vendor
     depends_on:
       - app
 
@@ -53,3 +55,4 @@ services:
 
 volumes:
   relayforge-postgres:
+  relayforge-vendor:
